@@ -16,7 +16,8 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
-    "agentup>=0.7.3",  # AgentUp framework - provides all core functionality
+    "agentup>=0.7.3", # AgentUp framework - provides all core functionality
+    "agentup-brave>=0.4.0",
 ]
 
 [tool.uv]
