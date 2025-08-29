@@ -1,0 +1,14 @@
+apiVersion: v2
+name: test_repo_upload
+description: AI Agent test-repo-upload Project.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - agentup
+  - ai-agent
+  - a2a
+home: https://github.com/your-org/test_repo_upload
+maintainers:
+  - name: test-repo-upload Team
+    email: team@example.com

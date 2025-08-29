@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  test_repo_upload:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - AGENTUP_CONFIG_PATH=/app/agentup.yml
+      - PYTHONUNBUFFERED=1
+      # AI Provider Configuration
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./agentup.yml:/app/agentup.yml:ro
+      - ./.env:/app/.env:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health', timeout=5.0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+volumes:
